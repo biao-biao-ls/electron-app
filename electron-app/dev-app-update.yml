@@ -1,0 +1,4 @@
+provider: generic
+url: http://localhost:3000/files
+channel: latest
+updaterCacheDirName: electron-app-updater

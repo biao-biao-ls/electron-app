@@ -1,0 +1,107 @@
+appId: com.jlcpcb.www
+productName: JLCONE
+copyright: "Jialichuang(Hong Kong) co., Limited"
+directories:
+  buildResources: build
+  output: package
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!update-server/*'
+  - '!test-update-server.js'
+  - '!test-update-flow.js'
+  - '!start-update-server.sh'
+  - '!AUTO_UPDATE_README.md'
+  - '!QUICK_START.md'
+  - '!*_SUMMARY.md'
+  - '!*_GUIDE.md'
+asarUnpack:
+  - resources/**
+
+extraFiles:
+  - from: resources
+    to: resources
+    filter:
+      - "**/*"
+
+# Windows 配置
+win:
+  executableName: electron-app
+  target:
+    - target: nsis
+      arch: [x64, ia32]
+  icon: build/icon.ico
+
+nsis:
+  oneClick: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  artifactName: ${name}-${version}-setup-${arch}.${ext}
+  shortcutName: JLCONE
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+
+# macOS 配置
+mac:
+  target:
+    - target: zip
+      arch: [x64]
+  icon: build/icon.icns
+  category: public.app-category.productivity
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    - NSCameraUsageDescription: Application requests access to the device's camera.
+    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
+    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
+    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+  notarize: false
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+dmg:
+  artifactName: ${name}-${version}-${arch}.${ext}
+  title: ${productName} ${version}
+  icon: build/icon.icns
+  iconSize: 100
+  contents:
+    - x: 410
+      y: 150
+      type: link
+      path: /Applications
+    - x: 130
+      y: 150
+      type: file
+  window:
+    width: 540
+    height: 380
+  backgroundColor: '#ffffff'
+
+# Linux 配置
+linux:
+  target: zip
+  icon: build/icon.png
+
+
+
+# 发布配置
+publish:
+  - provider: generic
+    url: https://test-static.jlcpcb.com/app_version/package/windows
+    useMultipleRangeRequest: false
+  - provider: generic
+    url: https://test-static.jlcpcb.com/app_version/package/mac/intel
+    useMultipleRangeRequest: false
+  - provider: generic
+    url: https://test-static.jlcpcb.com/app_version/package/mac/arm
+    useMultipleRangeRequest: false
+
+# Electron 下载配置
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
+
+npmRebuild: false
